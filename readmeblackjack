@@ -1,0 +1,164 @@
+Sure! Here's the **clean textual logic** for the Blackjack game without any timestamps:
+
+---
+
+1. **Deal both user and computer a starting hand of 2 random card values.**
+
+2. **Detect when computer or user has a blackjack (Ace + 10 value card).**
+
+3. **If computer gets blackjack, the user loses (even if the user also has a blackjack). If the user gets a blackjack, they win (unless the computer also has a blackjack).**
+
+4. **Calculate the user's and computer's scores based on their card values.**
+
+5. **If an ace is drawn, count it as 11. But if the total goes over 21, count the ace as 1 instead.**
+
+6. **Reveal computer's first card to the user.**
+
+7. **Game ends immediately when user score goes over 21 or if the user or computer gets a blackjack.**
+
+8. **Ask the user if they want to get another card.**
+
+9. **Once the user is done and no longer wants to draw any more cards, let the computer play. The computer should keep drawing cards unless their score goes over 16.**
+
+10. **Compare user and computer scores and determine win, loss, or draw.**
+
+11. **Print out the player's and computer's final hand and their scores at the end of the game.**
+
+---
+
+Let me know if you'd like this turned into Python code!
+
+
+
+##One time game code 
+
+cards=[2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11] # Assigning J,Q,K as 10
+
+def compare(u_score,c_score):
+    if u_score == c_score:
+        return "It's a Draw!"
+    elif u_score == 0:
+        return "User has Lost!"
+    elif c_score == 0:
+        return "Computer has Lost!"
+    elif u_score > 21:
+        return 'User has lost!'
+    elif c_score > 21:
+        return 'Computer has lost!'
+    elif u_score > c_score:
+        return "User has Won!"
+    else:
+        return "Computer has Won!"
+    
+
+# if user_options not in ['hit','stand','quit']:
+#     print("Invalid option selected.").lower()
+#     break
+    
+import random
+
+# 1. **Deal both user and computer a starting hand of 2 random card values.**
+
+def deal_card():
+    card=random.choice(cards)
+    return card
+
+user_a=[]
+computer_a=[]
+user_score = -1    # Initialize user_score to -1 to ensure it is not 0 at start
+computer_score=-1  
+
+
+for _ in range(2):
+    # draw two cards 
+    user_a.append(deal_card())
+    computer_a.append(deal_card())
+    # print both the cards 
+
+    # add both the cards 
+# user_card1=random.choice(cards)
+# user_card2=random.choice(cards)
+# user_a=[user_card1,user_card2]
+
+print("Your Cards are:",user_a)
+
+
+
+# computer_card1=random.choice(cards)
+# computer_card2=random.choice(cards)
+# computer_a=[computer_card1,computer_card2]
+print("Computer's first card is :",computer_a[0])   #As the Computer is distrubutor he will not show his second card
+
+is_game_over = False
+
+def scores(cards):
+    if sum(cards)==21 and len(cards) == 2:
+         return 21 
+    
+    if 11 in cards and sum(cards) > 21:
+        cards.remove(11)
+        cards.append(1)
+
+    return sum(cards)
+
+while not is_game_over:
+    print(user_a)
+    user_score =scores(user_a)
+    #print(computer_a)
+    computer_score=scores(computer_a)
+    print(f"Your score is {user_score}")
+
+    if user_score > 21 or computer_score == 0 or user_score == 0:
+        is_game_over = True
+    else:
+        user_deal=input("Type 'yes' to get another card and 'no' to stand and 'leave' to leave the game").lower()
+        if user_deal == 'yes':
+            user_a.append(deal_card())
+        
+        else:
+            is_game_over = True
+
+while computer_score != 0 and computer_score < 17:
+    computer_a.append(deal_card())
+    computer_score = scores(computer_a)
+
+print(f"Your final Computer's cards are {computer_a}")
+print(f"Computer's score is {computer_score}")
+
+print(compare(user_score,computer_score))
+
+
+replay=print("Do you want to play again?yes or no")
+while replay == "yes":
+    user_a=[]
+    computer_a=[]
+    user_score = -1    # Initialize user_score to -1 to ensure it is not 0 at start
+    computer_score=-1 
+
+    for _ in range(2):
+         user_a.append(deal_card())
+         computer_a.append(deal_card())
+
+    print("Your Cards are:",user_a)
+    print("Computer's first card is :",computer_a[0])
+
+    is_game_over = False
+
+    
+    
+
+ 
+
+
+
+
+
+
+
+
+
+
+        
+
+
+##def calculate_score(user_sum,computer_sum):
